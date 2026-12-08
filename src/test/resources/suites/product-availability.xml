@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="Flipkart Product Availability" verbose="1" parallel="false">
+    <test name="Product Availability">
+        <classes>
+            <class name="tests.ProductAvailabilityTest"/>
+        </classes>
+    </test>
+</suite>

@@ -1,0 +1,15 @@
+target/
+logs/*.log
+logs/*.html
+.idea/
+*.iml
+.DS_Store
+tools/*.zip
+tools/chrome-mac-arm64/
+tools/chrome-mac-x64/
+tools/chrome-linux64/
+tools/chrome-win64/
+tools/chromedriver-mac-arm64/
+tools/chromedriver-mac-x64/
+tools/chromedriver-linux64/
+tools/chromedriver-win64/

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="Flipkart Integration" verbose="1" parallel="false">
+    <test name="Integration">
+        <classes>
+            <class name="tests.ProductSearchTest"/>
+            <class name="tests.ProductComparisonTest"/>
+            <class name="tests.ProductAvailabilityTest"/>
+            <class name="tests.ExchangeEligibilityTest"/>
+            <class name="tests.DiscountValidationTest"/>
+            <class name="tests.CartIntegrationTest"/>
+            <class name="tests.CheckoutNavigationTest"/>
+            <class name="tests.OrderTrackingTest"/>
+        </classes>
+    </test>
+</suite>
