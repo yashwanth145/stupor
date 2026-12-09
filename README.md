@@ -47,7 +47,7 @@ From `flipkart-automation`:
 mvn clean test
 ```
 
-That runs integration, regression, and usability.
+That runs the shortened live suite: five search checks, one comparison, two delivery PINs, one exchange check, two discount checks, five cart checks, checkout without payment, and order tracking. Regression and usability stay available as separate commands and are also capped at five cases each.
 
 Individual suites:
 

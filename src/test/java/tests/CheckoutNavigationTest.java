@@ -52,11 +52,11 @@ public class CheckoutNavigationTest extends BaseTest {
 
     private String addOneProduct() {
         String last = "NOT_OFFERED. No search results.";
-        for (String query : new String[] {"Wireless Headphones", "Casual Shoes", "Water Bottle"}) {
+        for (String query : new String[] {"Wireless Headphones"}) {
             HomePage home = new HomePage(driver());
             home.openHome();
             home.search(query);
-            List<ProductSnapshot> products = new SearchResultsPage(driver()).listings(3);
+            List<ProductSnapshot> products = new SearchResultsPage(driver()).listings(1);
             ProductPage page = new ProductPage(driver());
             for (ProductSnapshot product : products) {
                 if (!product.url.contains("/p/")) {

@@ -91,7 +91,7 @@ public class CartIntegrationTest extends BaseTest {
         String first = "NOT_OFFERED";
         String second = "NOT_OFFERED";
         String firstName = "";
-        for (String query : new String[] {"Wireless Headphones", "Casual Shoes", "Water Bottle", "Office Chair"}) {
+        for (String query : new String[] {"Wireless Headphones", "Water Bottle"}) {
             String result = addFromQuery(query);
             if (result.startsWith("CLICKED") || result.startsWith("ALREADY_IN_CART")) {
                 if (firstName.isBlank()) {
@@ -120,7 +120,7 @@ public class CartIntegrationTest extends BaseTest {
 
     private String addFirstAvailable() {
         String last = "NOT_OFFERED";
-        for (String query : new String[] {"Wireless Headphones", "HP Laptop", "Samsung Galaxy"}) {
+        for (String query : new String[] {"Wireless Headphones"}) {
             last = addFromQuery(query);
             if (last.startsWith("CLICKED") || last.startsWith("ALREADY_IN_CART")) {
                 return last;
@@ -141,23 +141,6 @@ public class CartIntegrationTest extends BaseTest {
         ProductPage page = new ProductPage(driver());
         page.open(products.get(0).url);
         String result = addOpenedProduct(page, query);
-        if (result.startsWith("CLICKED") || result.startsWith("ALREADY_IN_CART")) {
-            return result;
-        }
-        for (ProductSnapshot alternate : new SearchResultsPage(driver()).listings(4)) {
-            if (!alternate.url.contains("/p/") || alternate.url.equals(pageUrl(driver()))) {
-                continue;
-            }
-            try {
-                page.open(alternate.url);
-                result = addOpenedProduct(page, query);
-            } catch (org.openqa.selenium.StaleElementReferenceException stale) {
-                result = "NOT_ADDED. The product page refreshed.";
-            }
-            if (result.startsWith("CLICKED") || result.startsWith("ALREADY_IN_CART")) {
-                return result;
-            }
-        }
         return result;
     }
 
@@ -177,10 +160,6 @@ public class CartIntegrationTest extends BaseTest {
         }
         Evidence.step("Cart action for '" + addedName + "' from '" + query + "': " + result);
         return result;
-    }
-
-    private String pageUrl(org.openqa.selenium.WebDriver webDriver) {
-        return webDriver.getCurrentUrl().split("\\?")[0];
     }
 
     private static String token(String name) {

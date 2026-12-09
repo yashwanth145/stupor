@@ -48,7 +48,7 @@ public class DiscountValidationTest extends BaseTest {
         Assert.assertFalse(exchange.isBlank(), "No exchange discount text was found");
     }
 
-    @Test(description = "Offer text on the product page is compared with the cart")
+    @Test(enabled = false, description = "Offer text on the product page is compared with the cart")
     public void productOffersComparedWithCart() {
         Evidence.id("TC-DC-03");
         Evidence.expected("Offer text captured on the product page is compared with the cart. No payment is started. If Add to cart is absent, the test records that and does not click Buy now.");

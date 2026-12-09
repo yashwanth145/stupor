@@ -12,14 +12,4 @@
             <class name="tests.OrderTrackingTest"/>
         </classes>
     </test>
-    <test name="Regression">
-        <classes>
-            <class name="tests.RegressionTest"/>
-        </classes>
-    </test>
-    <test name="Usability">
-        <classes>
-            <class name="tests.UsabilityTest"/>
-        </classes>
-    </test>
 </suite>

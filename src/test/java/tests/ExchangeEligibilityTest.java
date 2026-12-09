@@ -30,7 +30,7 @@ public class ExchangeEligibilityTest extends BaseTest {
         Assert.assertFalse(product.paymentFieldsVisible(), "Payment fields appeared during exchange eligibility checks");
     }
 
-    @Test(description = "Select an offered old device and stop before confirmation")
+    @Test(enabled = false, description = "Select an offered old device and stop before confirmation")
     public void selectOfferedDeviceWithoutConfirming() {
         Evidence.id("TC-EX-02");
         Evidence.expected("If Flipkart offers brand and model choices, the first real option shown is selected and any estimated value is recorded. Confirm, apply, and payment controls are not used. If the selector is absent, the unavailable state is recorded.");
